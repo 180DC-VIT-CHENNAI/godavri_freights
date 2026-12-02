@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
