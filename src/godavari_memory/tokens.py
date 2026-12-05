@@ -1,5 +1,7 @@
 def count_tokens(text: str) -> int:
-    return len(text.split())
+    if not text:
+        return 0
+    return max(len(text) // 4, len(text.split()))
 
 
 def trim_to_tokens(lines: list[str], budget: int) -> list[str]:
@@ -7,7 +9,11 @@ def trim_to_tokens(lines: list[str], budget: int) -> list[str]:
     for line in lines:
         cost = count_tokens(line)
         if used + cost > budget:
-            break
+            continue
         out.append(line)
         used += cost
     return out
+
+
+def fits_budget(text: str, budget: int) -> bool:
+    return count_tokens(text) <= budget
